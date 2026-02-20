@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProAgenda | Gestão de Contatos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <i class="fas fa-address-book"></i>
+                <h1>Pro<span>Agenda</span></h1>
+            </div>
+            <div class="badge" id="total-contatos">0 Contatos</div>
+        </header>
+
+        <main class="content">
+            <aside class="sidebar">
+                <div class="card">
+                    <h3 id="form-title">Novo Contato</h3>
+                    <form id="agenda-form">
+                        <input type="hidden" id="edit-index" value="-1">
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-user"></i> Nome</label>
+                            <input type="text" id="nome" placeholder="Ex: João Silva" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> E-mail</label>
+                            <input type="email" id="email" placeholder="joao@email.com" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label><i class="fas fa-phone"></i> Telefone</label>
+                            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                        </div>
+
+                        <button type="submit" id="btn-submit">
+                            <i class="fas fa-plus"></i> <span>Cadastrar</span>
+                        </button>
+                        <button type="button" id="btn-cancel" class="hidden">Cancelar</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="list-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="filtro" placeholder="Pesquisar por nome...">
+                </div>
+
+                <div id="lista-contatos" class="contacts-grid">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
